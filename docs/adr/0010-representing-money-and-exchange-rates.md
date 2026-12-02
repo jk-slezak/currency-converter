@@ -49,6 +49,13 @@ Chosen option: **arbitrary-precision decimals end to end, strings in JSON**.
   on the final result, to the target currency's ISO 4217 minor units
   (e.g. 2 for EUR, 0 for JPY), using half-up rounding.
 
+**Minor units** are stored per currency (`currencies.minor_units`) and come
+from an explicit ISO 4217 map in the API (`ISO_4217_MINOR_UNITS`), filled in by
+the rates sync ([0011](0011-synchronising-nbp-rate-tables.md)). The runtime's
+`Intl` data is not used: it follows CLDR, which reports 0 digits for IDR and
+HUF where ISO 4217 has 2. XDR has no ISO minor units ("N.A."); it is treated as
+2, like the currencies it is made of.
+
 **Storage:** `NUMERIC(18, 8)` for rates (see [0005](0005-postgresql-with-prisma.md)).
 
 **Transport:** amounts and rates are JSON **strings** (`"4.25120000"`), never
@@ -84,8 +91,8 @@ rates would still require decimal arithmetic for every conversion.
   must parse them with a decimal library if they want to calculate.
 - The frontend cannot convert instantly while the user types. Every
   conversion is an API call, mitigated by debouncing and caching in TanStack Query.
-- Minor-unit metadata per currency must be maintained (for the ~32 table A
-  currencies).
+- Minor-unit metadata per currency must be maintained: 53 codes have appeared
+  in table A since 2002, plus PLN.
 
 ## Links
 

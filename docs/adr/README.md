@@ -18,6 +18,7 @@ consequences. The goal is to preserve the _why_ behind the code.
 | [0008](0008-dependency-policy.md)                     | Dependency policy: exact versions, 7-day release age, no overrides | Accepted |
 | [0009](0009-local-development-environment.md)         | Local development environment                                      | Accepted |
 | [0010](0010-representing-money-and-exchange-rates.md) | Representing money and exchange rates                              | Proposed |
+| [0011](0011-synchronising-nbp-rate-tables.md)         | Synchronising NBP rate tables                                      | Proposed |
 
 ## Adding a new ADR
 

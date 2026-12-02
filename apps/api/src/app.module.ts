@@ -1,21 +1,17 @@
-import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { validateEnv } from './config/env.js';
+import { ScheduleModule } from '@nestjs/schedule';
+import { AppConfigModule } from './config/app-config.module.js';
 import { HealthModule } from './health/health.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-
-const repoRootEnvFile = resolve(import.meta.dirname, '../../../.env');
+import { RatesSchedulingModule } from './rates-sync/rates-scheduling.module.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      envFilePath: repoRootEnvFile,
-      validate: validateEnv,
-    }),
+    AppConfigModule,
+    ScheduleModule.forRoot(),
     PrismaModule,
     HealthModule,
+    RatesSchedulingModule,
   ],
 })
 export class AppModule {}
