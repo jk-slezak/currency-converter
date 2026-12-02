@@ -10,9 +10,11 @@ datasource db {
 }
 
 model Currency {
-  code  String         @id @db.Char(3)
-  name  String
-  rates ExchangeRate[]
+  code       String         @id @db.Char(3)
+  name       String
+  /// ISO 4217 minor units: digits after the decimal point in an amount.
+  minorUnits Int            @map("minor_units") @db.SmallInt
+  rates      ExchangeRate[]
 
   @@map("currencies")
 }

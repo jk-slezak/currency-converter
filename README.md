@@ -36,20 +36,27 @@ npm run dev:api                                # http://localhost:3100/api/healt
 npm run dev:web                                # http://localhost:5173
 ```
 
+On start the API syncs NBP table A into the database: on an empty database the
+last 365 days (`RATES_BACKFILL_DAYS`), afterwards only the missing days. It
+syncs again at 12:30 and 16:30 on weekdays (Warsaw time). See
+[ADR 0011](docs/adr/0011-synchronising-nbp-rate-tables.md).
+
 ## Scripts
 
-| Command                        | Description                         |
-| ------------------------------ | ----------------------------------- |
-| `npm test`                     | Unit tests (all workspaces)         |
-| `npm run test:e2e -w apps/api` | API end-to-end tests (needs the DB) |
-| `npm run lint`                 | Lint all workspaces                 |
-| `npm run build`                | Production build of API and web     |
+| Command                                            | Description                          |
+| -------------------------------------------------- | ------------------------------------ |
+| `npm test`                                         | Unit tests (all workspaces)          |
+| `npm run test:e2e -w apps/api`                     | API e2e tests (creates a `_test` DB) |
+| `npm run rates:backfill -w apps/api -- 2020-01-01` | Sync NBP tables from a date to today |
+| `npm run lint`                                     | Lint all workspaces                  |
+| `npm run build`                                    | Production build of API and web      |
 
 ## Architecture decisions
 
 Key technical choices and their trade-offs are recorded as
 [Architecture Decision Records](docs/adr/README.md): stack, repository layout,
-data model, validation, dependency policy and the local environment.
+data model, validation, dependency policy, the local environment, money
+representation and the NBP rates sync.
 See also [SECURITY.md](SECURITY.md).
 
 ## License
